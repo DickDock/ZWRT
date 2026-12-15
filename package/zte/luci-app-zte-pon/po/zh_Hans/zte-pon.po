@@ -1029,6 +1029,9 @@ msgstr "未下发"
 msgid "Not handed to the kernel: no host interface receives this multicast flow. Bind it here, or set Multicast GEM Ports to On in the PON configuration."
 msgstr "没有主机侧接口接收这条组播流，未交给内核。可在本行绑定，或到 PON 配置里把「组播 GEM 端口」改成开启。"
 
+msgid "Not handed to the kernel: Multicast GEM Ports is set to Off in the PON configuration. Binding an interface here does not admit it; set the option to Auto or On instead."
+msgstr "没有交给内核：PON 配置里的「组播 GEM 端口」设成了关闭。在本行绑定接口也不会下发，要把该选项改成自动或开启。"
+
 msgid "Multicast VLAN %d ✓"
 msgstr "组播 VLAN %d ✓"
 

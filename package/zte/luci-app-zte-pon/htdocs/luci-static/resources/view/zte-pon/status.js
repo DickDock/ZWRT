@@ -1220,11 +1220,14 @@ return view.extend({
 					}
 
 					var typePill = api.pill(isMc ? 'info' : 'ok', isMc ? _('Multicast') : _('Unicast'));
+					var heldTitle = String((pond && pond.mcast_gem) || 'auto') === 'off'
+						? _('Not handed to the kernel: Multicast GEM Ports is set to Off in the PON configuration. Binding an interface here does not admit it; set the option to Auto or On instead.')
+						: _('Not handed to the kernel: no host interface receives this multicast flow. Bind it here, or set Multicast GEM Ports to On in the PON configuration.');
 
 					return E('tr', {}, [
 						E('td', {}, held ? E('div', { 'class': 'zpon-occ-badges' }, [
 							typePill,
-							pillWithTitle('warn', _('Held'), _('Not handed to the kernel: no host interface receives this multicast flow. Bind it here, or set Multicast GEM Ports to On in the PON configuration.'))
+							pillWithTitle('warn', _('Held'), heldTitle)
 						]) : typePill),
 						E('td', { 'class': 'zpon-mono' }, isMc ? '-' : String(f.alloc_id)),
 						E('td', { 'class': 'zpon-mono' }, String(f.gem_id) + ' (0x' + Number(f.gem_id || 0).toString(16) + ')'),
