@@ -1119,6 +1119,7 @@ return view.extend({
 				]),
 				E('tbody', {}, flows.map(function(f) {
 					var isMc = api.flagOn(f.multicast);
+					var held = api.flagOn(f.held);
 					var actStr = f.vlan_act_str ? String(f.vlan_act_str).toUpperCase() : 'PASS';
 					var spec = resolveFlowSpec(f, baseDev);
 					var dsaBlocked = isDsaReserved(spec.vid, ctx);
@@ -1218,8 +1219,13 @@ return view.extend({
 						}
 					}
 
+					var typePill = api.pill(isMc ? 'info' : 'ok', isMc ? _('Multicast') : _('Unicast'));
+
 					return E('tr', {}, [
-						E('td', {}, api.pill(isMc ? 'info' : 'ok', isMc ? _('Multicast') : _('Unicast'))),
+						E('td', {}, held ? E('div', { 'class': 'zpon-occ-badges' }, [
+							typePill,
+							pillWithTitle('warn', _('Held'), _('Not handed to the kernel: no host interface receives this multicast flow. Bind it here, or set Multicast GEM Ports to On in the PON configuration.'))
+						]) : typePill),
 						E('td', { 'class': 'zpon-mono' }, isMc ? '-' : String(f.alloc_id)),
 						E('td', { 'class': 'zpon-mono' }, String(f.gem_id) + ' (0x' + Number(f.gem_id || 0).toString(16) + ')'),
 						E('td', { 'class': 'zpon-mono' }, formatVid(f.uni_vid !== undefined ? f.uni_vid : f.vlan_id)),
